@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Industry-Specific Knowledge Prompts</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Prompt Engineering Studio</p>
+          <h1>Industry-Specific Knowledge Prompts</h1>
+          <p class="hero-copy">
+            Generate domain-tailored prompts, inspect their outputs, and evaluate
+            them for clarity, relevance, and creativity.
+          </p>
+        </div>
+        <button id="settingsButton" class="secondary-btn">Settings</button>
+      </header>
+
+      <main class="layout">
+        <section class="panel generator-panel">
+          <div class="panel-header">
+            <label class="field-label" for="domainSelect">Domain</label>
+            <select id="domainSelect"></select>
+          </div>
+
+          <div id="inputForm" class="input-form"></div>
+
+          <div class="action-row">
+            <button id="generateButton" class="primary-btn">Generate</button>
+            <span id="statusMessage" class="status-message">Ready</span>
+          </div>
+
+          <div class="output-card">
+            <div class="panel-header split">
+              <h2>Output</h2>
+              <span id="formatBadge" class="badge">text</span>
+            </div>
+            <div id="outputPanel" class="output-panel">Select a domain and run a generation.</div>
+          </div>
+        </section>
+
+        <section class="panel sidebar-panel">
+          <div class="output-card">
+            <div class="panel-header split">
+              <h2>Evaluation</h2>
+              <span class="badge">1-5</span>
+            </div>
+            <div id="evaluationPanel" class="evaluation-panel"></div>
+          </div>
+
+          <div class="output-card">
+            <div class="panel-header split">
+              <h2>History</h2>
+              <span class="badge" id="historyCount">0</span>
+            </div>
+            <div id="historyPanel" class="history-panel"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="settingsModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card">
+        <div class="panel-header split">
+          <h2>Settings</h2>
+          <button id="closeModalButton" class="secondary-btn">Close</button>
+        </div>
+        <label class="field-label" for="apiKeyInput">OpenRouter API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="Paste your key" />
+        <div class="action-row">
+          <button id="saveApiKeyButton" class="primary-btn">Save</button>
+          <span id="settingsStatus" class="status-message">Storage is local only.</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
